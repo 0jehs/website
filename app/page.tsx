@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Background } from "@/app/ui/background";
-import { CopyrightYear } from "@/app/ui/copyright-year";
+import { SiteFooter } from "@/app/ui/site-footer";
 import { Wordmark } from "@/app/ui/wordmark";
 
 export default function Home() {
@@ -27,10 +27,14 @@ export default function Home() {
           </h1>
 
           <p
-            className="rise pointer-events-auto mt-5 max-w-lg text-xl leading-snug text-muted sm:text-2xl"
+            className="rise pointer-events-auto mt-5 max-w-xl text-xl leading-snug text-muted sm:text-2xl"
             style={{ animationDelay: "180ms" }}
           >
-            Holding company and experimentation bench of the family&rsquo;s
+            The{" "}
+            <span className="font-medium text-foreground">
+              Ojehs Corporation
+            </span>{" "}
+            is the holdco and workbench for the family&rsquo;s
             entrepreneurial ambitions.
           </p>
 
@@ -45,9 +49,7 @@ export default function Home() {
         </main>
       </section>
 
-      <footer className="px-6 py-4 font-mono text-xs text-muted sm:px-12 lg:px-20">
-        © <CopyrightYear /> The Ojehs Corporation
-      </footer>
+      <SiteFooter />
     </>
   );
 }

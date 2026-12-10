@@ -1,31 +1,124 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Background } from "@/app/ui/background";
+import { ArrowUpRight } from "lucide-react";
+import { PROJECTS, type Project, type ProjectStatus } from "@/app/projects/data";
+import { SiteFooter } from "@/app/ui/site-footer";
+import { SiteHeader } from "@/app/ui/site-header";
 
 export const metadata: Metadata = {
   title: "Projects — Ojehs",
+  description: "Ventures and experiments from the Ojehs bench.",
+};
+
+const STATUS_LABEL: Record<ProjectStatus, string> = {
+  active: "Active",
+  building: "Building",
+  paused: "Paused",
+  exited: "Exited",
+  failed: "Failed",
 };
 
 export default function Projects() {
   return (
-    <div className="relative isolate flex min-h-dvh flex-1 flex-col items-start justify-center px-6 sm:px-12 lg:px-20">
-      <Background />
-      <h1 className="rise text-[clamp(2.5rem,5.2vw,4.5rem)] font-medium leading-none tracking-[-0.04em]">
-        Projects
-      </h1>
-      <p
-        className="rise mt-6 max-w-xl text-lg text-muted"
-        style={{ animationDelay: "120ms" }}
-      >
-        Coming soon.
-      </p>
-      <Link
-        href="/"
-        className="rise btn btn-secondary mt-10"
-        style={{ animationDelay: "220ms" }}
-      >
-        <span className="arrow">←</span> Back
-      </Link>
-    </div>
+    <>
+      <SiteHeader />
+
+      <div className="flex min-h-dvh flex-col px-6 sm:px-12 lg:px-20">
+        <main className="w-full flex-1 pt-16 pb-24 sm:pt-24">
+          <div
+            className="rise flex items-end justify-between gap-6"
+            style={{ animationDelay: "80ms" }}
+          >
+            <h1 className="text-[clamp(2.5rem,5.2vw,4.5rem)] font-medium leading-none tracking-[-0.04em]">
+              Projects
+            </h1>
+            <p className="pb-1 font-mono text-xs uppercase tracking-[0.14em] text-muted">
+              {String(PROJECTS.length).padStart(2, "0")} on the bench
+            </p>
+          </div>
+
+          <ol className="mt-12 border-t border-foreground/12 sm:mt-16">
+            {PROJECTS.map((project, i) => (
+              <ProjectRow key={project.name} project={project} index={i} />
+            ))}
+          </ol>
+        </main>
+      </div>
+
+      <SiteFooter />
+    </>
+  );
+}
+
+function ProjectRow({ project, index }: { project: Project; index: number }) {
+  const meta: [string, React.ReactNode][] = [
+    ["Lead", project.lead],
+    ["Status", <Status key="status" status={project.status} />],
+    ["Started", project.started ?? "—"],
+    ["Category", project.category ?? "—"],
+  ];
+
+  return (
+    <li
+      className="rise grid gap-x-10 gap-y-6 border-b border-foreground/12 py-10 md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,20rem)] md:py-12"
+      style={{ animationDelay: `${160 + index * 80}ms` }}
+    >
+      <span className="font-mono text-xs text-muted md:pt-3">
+        {String(index + 1).padStart(2, "0")}
+      </span>
+
+      <div>
+        <h2 className="text-3xl font-medium tracking-[-0.03em] sm:text-4xl">
+          {project.name}
+        </h2>
+        <p className="mt-3 max-w-xl text-lg leading-snug text-muted">
+          {project.description}
+        </p>
+        {project.website && (
+          <a
+            href={project.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary mt-6 h-10 px-4 text-sm"
+          >
+            {new URL(project.website).hostname.replace(/^www\./, "")}
+            <ArrowUpRight aria-hidden className="arrow-up-right size-4" strokeWidth={1.75} />
+          </a>
+        )}
+      </div>
+
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-5 self-start md:pt-2">
+        {meta.map(([label, value]) => (
+          <div key={label}>
+            <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">
+              {label}
+            </dt>
+            <dd className="mt-1 text-sm">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </li>
+  );
+}
+
+function Status({ status }: { status: ProjectStatus }) {
+  const dot =
+    status === "active"
+      ? "bg-relay"
+      : status === "building"
+        ? "border border-relay"
+        : "bg-muted/50";
+
+  return (
+    <span className="inline-flex items-center gap-2">
+      <span className="relative flex size-2">
+        {status === "active" && (
+          <span className="status-ping absolute inset-0 rounded-full bg-relay" />
+        )}
+        <span className={`relative size-2 rounded-full ${dot}`} />
+      </span>
+      <span className={status === "failed" ? "text-muted line-through" : ""}>
+        {STATUS_LABEL[status]}
+      </span>
+    </span>
   );
 }
