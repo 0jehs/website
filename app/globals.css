@@ -1,26 +1,177 @@
 @import "tailwindcss";
 
+/* Light and dark themes, following the system setting. No toggle. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+  --background: #f4f4f3;
+  --foreground: #0b0b0c;
+  --muted: #6b6b70;
+  --fog: #ededed;
+  --relay: #ff5a1f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b0b0c;
+    --foreground: #ededed;
+    --muted: #8e8e93;
+    --fog: #1a1a1c;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-fog: var(--fog);
+  --color-relay: var(--relay);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: var(--relay);
+  color: #fff;
+}
+
+/* ---------- Entrance ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 9999px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease, transform 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--relay);
+  outline-offset: 3px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.btn-primary {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--relay);
+  color: #fff;
+}
+
+/* Dialog shadow differs per theme. */
+dialog.contact {
+  box-shadow: 0 24px 80px -24px rgb(11 11 12 / 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  dialog.contact {
+    box-shadow: 0 0 0 1px rgb(237 237 237 / 0.08),
+      0 24px 80px -24px rgb(0 0 0 / 0.8);
+  }
+}
+
+.btn-secondary {
+  border: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent);
+  background: color-mix(in srgb, var(--background) 70%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--foreground);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--foreground);
+  background: var(--background);
+}
+
+.btn .arrow {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* ---------- Dialog ---------- */
+
+dialog.contact {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 0.25s allow-discrete, display 0.25s allow-discrete;
+}
+
+dialog.contact[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  dialog.contact[open] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+dialog.contact::backdrop {
+  background: rgb(11 11 12 / 0);
+  backdrop-filter: blur(0);
+  transition: background 0.25s ease, backdrop-filter 0.25s ease,
+    overlay 0.25s allow-discrete, display 0.25s allow-discrete;
+}
+
+dialog.contact[open]::backdrop {
+  background: rgb(11 11 12 / 0.4);
+  backdrop-filter: blur(4px);
+}
+
+@starting-style {
+  dialog.contact[open]::backdrop {
+    background: rgb(11 11 12 / 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
 }
