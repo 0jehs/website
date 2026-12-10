@@ -14,8 +14,8 @@ export default function Home() {
           /* Layout wrappers ignore the pointer so the globe behind stays
             draggable; only the content itself (sized to fit) takes input. */
         }
-        <header className="rise pointer-events-none pt-8 sm:pt-10">
-          <Wordmark className="pointer-events-auto h-8 w-auto" />
+        <header className="rise pointer-events-none py-4">
+          <Wordmark className="pointer-events-auto h-6 w-auto" />
         </header>
 
         <main className="pointer-events-none flex flex-1 flex-col items-start justify-end pb-16 sm:pb-20 lg:pb-24">
