@@ -30,12 +30,11 @@ export default function Home() {
             className="rise pointer-events-auto mt-5 max-w-xl text-xl leading-snug text-muted sm:text-2xl"
             style={{ animationDelay: "180ms" }}
           >
-            The{" "}
             <span className="font-medium text-foreground">
-              Ojehs Corporation
+              The Ojehs Corporation
             </span>{" "}
-            is the holdco and workbench for the family&rsquo;s
-            entrepreneurial ambitions.
+            is a holdco and workbench for the family&rsquo;s entrepreneurial
+            ambitions.
           </p>
 
           <nav
